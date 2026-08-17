@@ -7,19 +7,18 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-// Éxécution : (port supérieur à 1024)
+// Éxécution : ./Serveur (port supérieur à 1024)
 
 char * inverser_mot(char donnée[])
 {
-    char * inversion;
+    int len_data = strlen(donnée);
 
-    strcpy(inversion, donnée);
+    char * inversion = malloc(sizeof(len_data + 1));
 
-    for(int i = strlen(donnée) - 1, j = 0; i >= 0; i--, j++)
+    for(int i = len_data - 1, j = 0; i >= 0; i--, j++)
         inversion[j] = donnée[i];
 
-    inversion[strlen(inversion)] = '\n';
-    inversion[strlen(inversion) + 1] = '\0';
+    inversion[len_data] = '\0';
 
     return inversion;
 }
@@ -47,7 +46,6 @@ char * inverser_casse(char donnée[])
         i++;
     }
 
-    donnée[strlen(donnée)] = '\n';
     donnée[strlen(donnée) + 1] = '\0';
 
     return donnée;
@@ -86,14 +84,14 @@ int main(int argc, char * argv[])
     while(1)
     {
         s_com = accept(s_ecoute, (struct sockaddr *) & recep, (socklen_t *) & lg_app);
-        getnameinfo((struct sockaddr *) & recep, sizeof (recep), host, sizeof(host), service, sizeof(service), 0); // Optionnelle pour info
-        printf("Reçu de %s venant du port %s\n\n", host, service); // Optionnnelle
+        getnameinfo((struct sockaddr *) & recep, sizeof (recep), host, sizeof(host), service, sizeof(service), 0); // Optionnel pour info
+        printf("Reçu de %s venant du port %s\n\n", host, service); // Optionnel
         lg_app = sizeof(recep);
 
         while (1)
         {
             recv(s_com, buf, sizeof(buf), 0);
-            printf("Buffer reçu %s\n", buf);
+            printf("Buffer reçu : %s\n", buf);
 
             // Switch case ?
 
@@ -139,15 +137,16 @@ int main(int argc, char * argv[])
             {
                 const char * Message = "Fin de la communication";
                 send(s_com, Message, strlen(Message), 0);
-                printf("Réponse envoyée %s\n", Message);
+                printf("Réponse envoyée : %s \n", Message);
                 break;
             }
 
             else
-                strcpy(renvoi, "Aucun service reconnu\n");
+                strcpy(renvoi, "Aucun service reconnu");
 
             send(s_com, renvoi, strlen(renvoi), 0);
-            printf("Réponse envoyée %s\n", renvoi);
+            printf("Réponse envoyée : %s \n", renvoi);
+            printf("\n");
 
             bzero(buf, sizeof(buf));
         }

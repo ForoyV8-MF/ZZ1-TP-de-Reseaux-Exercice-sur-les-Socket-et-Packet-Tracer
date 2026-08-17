@@ -7,7 +7,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-// Éxécution : Client localhost (port supérieur à 1024)
+// Éxécution : ./Client localhost (port supérieur à 1024)
 
 int main(int argc, char * argv[])
 {
@@ -50,7 +50,7 @@ int main(int argc, char * argv[])
 
         send(sock, texte, strlen(texte) + 1, 0);
         recv(sock, buffer, sizeof(buffer), 0);
-        printf("Reçu : %s\n", buffer);
+        printf("Reçu : %s\n\n", buffer);
 
         if (!strcmp("FIN",texte)) break;
     }
