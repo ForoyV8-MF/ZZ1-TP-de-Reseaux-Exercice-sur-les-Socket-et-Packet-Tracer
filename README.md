@@ -11,6 +11,7 @@ Tapez ./Serveur [Numéro de port source TCP (1024, 65535)], il faut que ce soit 
 ## Utiliser un service du serveur
 
 Tapez dans le terminal Client LONGUEUR_MOT, INVERSER_MOT ou INVERSER_CASSE puis suivez les instructions.
+Les caractères spéciaux ne fonctionnent pas pour INVERSER_MOT car ceux-cis utilisent plusieurs octets.
 
 ## Mettre fin à la communication
 
