@@ -11,3 +11,7 @@ Tapez ./Serveur [Numéro de port source TCP (1024, 65535)], il faut que ce soit 
 ## Utiliser un service du serveur
 
 Tapez dans le terminal Client LONGUEUR_MOT, INVERSER_MOT ou INVERSER_CASSE puis suivez les instructions.
+
+## Mettre fin à la communication
+
+Tapez FIN dans le terminal Client (ctrl X et ctrl C marchent très bien aussi)
